@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>惊喜</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Rounded MT Bold', 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffd1dc, #ffb6c1);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            color: #8b5a5a;
+            transition: all 0.5s ease;
+        }
+
+        #page1 {
+            text-align: center;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .title {
+            font-size: 3.5rem;
+            margin-bottom: 2rem;
+            color: #ff6b93;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.5s forwards;
+        }
+
+        .chouqiqi-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .chouqiqi {
+            position: absolute;
+            font-size: 1.5rem;
+            color: rgba(255, 107, 147, 0.7);
+            animation: float 8s ease-in-out infinite;
+            user-select: none;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .btn {
+            background: #ff6b93;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 107, 147, 0.4);
+            transition: all 0.3s ease;
+            z-index: 10;
+            margin-top: 2rem;
+            opacity: 0;
+            animation: fadeIn 1s ease 1s forwards;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 147, 0.6);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        #page2 {
+            text-align: center;
+            width: 100%;
+            max-width: 600px;
+            padding: 2rem;
+            display: none;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .subtitle {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: #ff6b93;
+        }
+
+        .description {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .input-container {
+            position: relative;
+            margin: 2rem 0;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 1.2rem;
+            border: 2px solid #ffb6c1;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.8);
+            color: #8b5a5a;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .password-input:focus {
+            border-color: #ff6b93;
+            box-shadow: 0 0 10px rgba(255, 107, 147, 0.3);
+        }
+
+        .hint {
+            font-size: 0.9rem;
+            color: #ff6b93;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        #detectionPage {
+            text-align: center;
+            width: 100%;
+            max-width: 600px;
+            padding: 2rem;
+            display: none;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .detection-title {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #ff6b93;
+        }
+
+        .detection-message {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .countdown {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #ff6b93;
+            margin: 2rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .spinner {
+            width: 80px;
+            height: 80px;
+            border: 8px solid rgba(255, 107, 147, 0.3);
+            border-radius: 50%;
+            border-top: 8px solid #ff6b93;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 2rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        #page3 {
+            text-align: center;
+            width: 100%;
+            max-width: 600px;
+            padding: 2rem;
+            display: none;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .emoji-container {
+            margin: 2rem 0;
+        }
+
+        .emoji {
+            width: 200px;
+            height: 200px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .message {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.4;
+            font-weight: bold;
+            color: #000000;
+        }
+
+        .sub-message {
+            font-size: 1.4rem;
+            color: #000000;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+<div id="page1">
+    <h1 class="title">这是一份小白送给小琪的惊喜~</h1>
+    <div class="chouqiqi-container" id="chouqiqiContainer"></div>
+    <button class="btn" id="enterBtn">点击获得惊喜</button>
+</div>
+
+<div id="page2">
+    <div style="margin-bottom: 1rem;">
+        <img src="cc cat.png" alt="Git猫咪表情包" style="width: 120px; height: 120px; border-radius: 15px;">
+    </div>
+    <h2 class="subtitle">给琪琪的专属礼物</h2>
+    <p class="description">输入下面的奇妙咒语即可获得一份小白送给琪琪的特殊礼物！</p>
+    <div class="input-container">
+        <input type="text" class="password-input" id="passwordInput" placeholder="请输入奇妙咒语" autocomplete="off">
+        <p class="hint">提示：奇妙咒语是 fejisfachoabvl</p>
+    </div>
+    <button class="btn" id="submitBtn" disabled>点击获得特殊礼物！</button>
+</div>
+
+<div id="detectionPage">
+    <h2 class="detection-title">安全检测</h2>
+    <p class="detection-message">系统正在检测屏幕前的是否为人类，请耐心等待...</p>
+    <div class="spinner"></div>
+    <div class="countdown" id="countdown">61</div>
+    <p class="detection-message">检测完成后将自动跳转</p>
+</div>
+
+<div id="page3">
+    <div class="emoji-container">
+        <img src="chaoxiao.png" alt="嘲笑" class="emoji">
+    </div>
+    <h2 class="message">哈哈哈哈哈笑死我了 被骗啦！</h2>
+    <p class="sub-message">而且还浪费了你1分钟时间欸！</p>
+    <p class="sub-message">哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈</p>
+</div>
+
+<script>
+    const chouqiqiContainer = document.getElementById('chouqiqiContainer');
+    const enterBtn = document.getElementById('enterBtn');
+    const page1 = document.getElementById('page1');
+    const page2 = document.getElementById('page2');
+    const detectionPage = document.getElementById('detectionPage');
+    const page3 = document.getElementById('page3');
+    const passwordInput = document.getElementById('passwordInput');
+    const submitBtn = document.getElementById('submitBtn');
+    const countdownElement = document.getElementById('countdown');
+
+    function createFloatingText() {
+        const text = document.createElement('div');
+        text.className = 'chouqiqi';
+        text.textContent = '凑琪琪！';
+
+        const left = Math.random() * 100;
+        text.style.left = `${left}%`;
+
+        const delay = Math.random() * 5;
+        const duration = 5 + Math.random() * 5;
+        text.style.animationDelay = `${delay}s`;
+        text.style.animationDuration = `${duration}s`;
+
+        const fontSize = 1 + Math.random() * 1.5;
+        text.style.fontSize = `${fontSize}rem`;
+
+        chouqiqiContainer.appendChild(text);
+
+        setTimeout(() => {
+            text.remove();
+        }, (delay + duration) * 1000);
+    }
+
+    setInterval(createFloatingText, 300);
+
+    enterBtn.addEventListener('click', () => {
+        page1.style.display = 'none';
+        page2.style.display = 'block';
+    });
+
+    document.addEventListener('copy', (e) => {
+        e.preventDefault();
+        alert('你看又偷懒！不可以复制噢');
+    });
+
+    document.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+        alert('禁止右键菜单！');
+    });
+
+    passwordInput.addEventListener('input', () => {
+        if (passwordInput.value.trim() !== '') {
+            submitBtn.disabled = false;
+        } else {
+            submitBtn.disabled = true;
+        }
+    });
+
+    submitBtn.addEventListener('click', () => {
+        if (passwordInput.value.trim() === 'fejisfachoabvl') {
+            page2.style.display = 'none';
+            detectionPage.style.display = 'block';
+
+            startCountdown();
+        } else {
+            alert('咒语不正确，请重新输入！');
+            passwordInput.value = '';
+            submitBtn.disabled = true;
+        }
+    });
+
+    passwordInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' && !submitBtn.disabled) {
+            submitBtn.click();
+        }
+    });
+
+    function startCountdown() {
+        let countdown = 61;
+        countdownElement.textContent = countdown;
+
+        const countdownInterval = setInterval(() => {
+            countdown--;
+            countdownElement.textContent = countdown;
+
+            countdownElement.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                countdownElement.style.transform = 'scale(1)';
+            }, 150);
+
+            if (countdown <= 0) {
+                clearInterval(countdownInterval);
+                detectionPage.style.display = 'none';
+                page3.style.display = 'block';
+            }
+        }, 1000);
+    }
+</script>
+</body>
+</html>
